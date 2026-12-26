@@ -70,7 +70,7 @@ export async function avecBouton(bouton, action) {
 
 const EUR = new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR", maximumFractionDigits: 0 });
 export const euros = (v) => (v == null ? "–" : EUR.format(v));
-export const nombre = (v) => (v == null ? "–" : new Intl.NumberFormat("fr-FR").format(v));
+export const nombre = (v, decimales = 0) => (v == null ? "–" : new Intl.NumberFormat("fr-FR", { maximumFractionDigits: decimales }).format(v));
 
 export function ilya(secondes) {
   if (!secondes) return "jamais";
