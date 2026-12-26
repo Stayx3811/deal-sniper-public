@@ -115,6 +115,15 @@ schtasks /Create /TN deal-sniper /SC ONLOGON /TR "\"%CD%\lancer.bat\" --auto --s
 
 La page n'est ouverte qu'à votre ordinateur. Le serveur refuse les requêtes qui viennent d'un autre site, et chaque action demande un jeton tiré au sort au démarrage. L'option `--hote` permet de l'ouvrir au réseau local, sans mot de passe : ne le faites que sur un réseau de confiance.
 
+## Télécharger sans Git
+
+Le `.zip` de la [dernière version](https://github.com/Stayx3811/deal-sniper-public/releases/latest) contient tout le projet. Il a été analysé par VirusTotal, sans aucune détection : [voir le rapport](https://www.virustotal.com/gui/file/f065e33d659eec9900ea71fddad4b75559a65a5a253098aaddcda6452ab2f373).
+
+Le système peut quand même demander une confirmation, car les lanceurs ne sont pas signés :
+
+- Windows : « Informations complémentaires », puis « Exécuter quand même »
+- macOS : ouvrir le Terminal dans le dossier et taper `./lancer.sh`
+
 ## Développement
 
 ```sh
