@@ -1,0 +1,110 @@
+# Copier en config.yaml puis adapter. Les secrets vont dans .env, pas ici.
+
+# Intervalle entre deux cycles complets. Descendre sous 60 s n'apporte rien
+# et augmente le risque de blocage cote Vinted.
+poll_seconds: 90
+# eBay a un quota de 5 000 appels par jour : il est interroge moins souvent.
+ebay_poll_seconds: 300
+db_path: data/sniper.db
+
+scoring:
+  # Nombre d'annonces identiques requises avant d'oser parler de "prix median".
+  # En dessous, le bot le dit explicitement plutot que d'inventer une decote.
+  min_samples: 5
+  history_days: 60
+  # Au-dela de cette decote apparente, on paie l'enrichissement d'une annonce
+  # (description + note vendeur) pour la juger serieusement.
+  enrich_above_discount: 5
+  # Nombre maximal d'annonces ouvertes en detail par cycle, et pause entre deux.
+  # Au-dela, Vinted repond "trop de requetes".
+  enrich_max: 12
+  enrich_pause: 1.5
+
+  # Amorcage. Construire un historique credible demande plusieurs jours ;
+  # ces cotes saisies a la main rendent le bot utile des le premier cycle.
+  # Elles ne servent que tant que l'historique reel est insuffisant.
+  # La cle est un prefixe de cle modele. Pour connaitre la cle d'un titre :
+  #   python run.py --key "MacBook Pro 14 M1 Pro 512Go"
+  reference_prices:
+    apple|macbook-pro|m1pro: 1250
+    apple|macbook-pro|m1: 850
+    apple|macbook-air|m1: 600
+    apple|macbook-air|m2: 800
+    lenovo|thinkpad|x1: 450
+    lenovo|thinkpad|t14: 380
+    dell|xps|15in: 600
+    nvidia|gpu|rtx-3080: 350
+    steam|steam-deck: 320
+    sony|playstation|console|5: 420
+    sony|playstation|console|4: 110
+    nintendo|switch-2|console: 330
+    nintendo|switch|console|oled: 190
+    nintendo|switch|console|lite: 100
+    nintendo|switch|console|std: 140
+    sony|ps-vita|console: 130
+    microsoft|xbox|console|seriesx: 300
+    microsoft|xbox|console|seriess: 170
+    microsoft|xbox|console|onex: 110
+    microsoft|xbox|console|ones: 75
+    raspberry|raspberry-pi|5: 55
+    raspberry|raspberry-pi|4: 40
+
+thresholds:
+  discord: 55   # poste dans le salon
+  ntfy: 70      # notification sur le telephone
+  mail: 85      # mail, uniquement les tres belles affaires
+
+geo:
+  # Votre code postal : sert a eBay pour calculer les frais de port.
+  postal_code: "69001"
+  # Annonces envoyees dans le salon Discord "local" (ici, autour de Lyon).
+  postal_prefixes: ["69"]
+  cities:
+    - lyon
+    - villeurbanne
+    - venissieux
+    - bron
+  # Si vrai, le salon France recoit aussi les annonces locales.
+  france_includes_local: false
+
+# Une entree par recherche. Les bornes de prix evitent de remplir la base
+# d'accessoires a 10 EUR et de machines hors budget.
+searches:
+  - query: macbook pro
+    sources: [vinted, ebay]
+    min_price: 150
+    max_price: 2500
+  - query: macbook air
+    sources: [vinted, ebay]
+    min_price: 150
+    max_price: 1800
+  - query: thinkpad
+    sources: [vinted, ebay]
+    min_price: 80
+    max_price: 1500
+  - query: dell xps
+    sources: [vinted, ebay]
+    min_price: 100
+    max_price: 1800
+  - query: ipad pro
+    sources: [vinted, ebay]
+    min_price: 100
+    max_price: 1500
+  - query: rtx 3080
+    sources: [ebay]
+    min_price: 150
+    max_price: 900
+  - query: rtx 4070
+    sources: [ebay]
+    min_price: 200
+    max_price: 900
+  - query: steam deck
+    sources: [vinted, ebay]
+    min_price: 150
+    max_price: 700
+
+# Leboncoin n'a pas de champ "query" : le bot lit les alertes mail des
+# recherches sauvegardees. Voir le README pour la mise en place.
+leboncoin:
+  enabled: false
+  folder: INBOX

@@ -1,0 +1,67 @@
+.pages { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 360px); gap: 28px; padding: 20px var(--marge) 60px; align-items: start; }
+
+.filtres { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; }
+.filtres .champ { flex: 0 1 140px; }
+.filtres .large { flex: 1 1 220px; }
+.filtres .coche { min-height: 38px; font-size: .92rem; }
+#compte { margin: 12px 0 0; }
+
+.annonces { list-style: none; margin: 6px 0 16px; padding: 0; }
+.annonces > li { display: grid; grid-template-columns: 58px 92px minmax(0, 1fr) auto; gap: 4px 18px; padding: 18px 0; border-top: 1px solid var(--filet); }
+
+.note b { display: block; font: 600 1.75rem/1 var(--titre); font-variant-numeric: tabular-nums; }
+.note.haute b { color: var(--citron); }
+.note .jauge { display: block; height: 4px; margin-top: 8px; border-radius: 2px; background: var(--plan-2); overflow: hidden; }
+.note .jauge i { display: block; height: 100%; background: var(--texte-3); }
+.note.haute .jauge i { background: var(--citron); }
+
+.photo { width: 92px; height: 92px; border-radius: 6px; background: var(--plan-2); display: grid; place-items: center; color: var(--texte-3); overflow: hidden; }
+.photo img { width: 100%; height: 100%; object-fit: cover; }
+.photo svg { font-size: 1.5rem; }
+
+.corps h3 { font-size: 1.02rem; line-height: 1.35; overflow-wrap: anywhere; }
+.corps h3 a { text-decoration: none; }
+.corps h3 a:hover { text-decoration: underline; text-decoration-color: var(--citron); text-underline-offset: 3px; }
+.corps .infos { color: var(--texte-2); font-size: .88rem; margin-top: 3px; }
+.corps .drapeaux { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 3px; font-size: .88rem; }
+.corps .drapeaux svg { color: var(--grave); margin-right: 7px; }
+.corps details { margin-top: 8px; font-size: .88rem; }
+.corps summary, details.bloc > summary { cursor: pointer; color: var(--texte-2); width: fit-content; }
+details.bloc > summary { font: 600 1.05rem var(--titre); color: var(--texte); }
+details.bloc[open] > summary { margin-bottom: 12px; }
+.corps details ul { margin: 6px 0; padding-left: 18px; color: var(--texte-2); }
+.corps details p { color: var(--texte-2); max-width: 70ch; }
+
+.prix { text-align: right; }
+.prix b { display: block; font: 600 1.35rem/1.2 var(--titre); font-variant-numeric: tabular-nums; }
+.prix .decote { font-size: .88rem; color: var(--texte-2); }
+.prix .decote.bonne { color: var(--bon); }
+.prix .outils { display: flex; justify-content: flex-end; gap: 6px; margin-top: 10px; }
+
+.recherches, .canaux { list-style: none; padding: 0; margin: 0; }
+.recherches li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 7px 0; border-bottom: 1px solid var(--filet); }
+.recherches b { font-weight: 500; overflow-wrap: anywhere; }
+.recherches .discret { display: block; }
+.recherches li.pause b { color: var(--texte-3); text-decoration: line-through; }
+.recherches .bouton { min-height: 32px; width: 32px; border-color: transparent; color: var(--texte-2); }
+
+.ajout, .seuils { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; align-items: end; }
+.ajout .large, .seuils .large { grid-column: 1 / -1; }
+.ajout fieldset { border: 0; margin: 0; padding: 0; display: flex; gap: 14px; }
+.canaux li { display: flex; justify-content: space-between; gap: 10px; padding: 7px 0; border-bottom: 1px solid var(--filet); }
+
+@media (max-width: 1020px) { .pages { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 620px) {
+  .barre .actions { width: 100%; }
+  .barre .actions .bouton { flex: 1; }
+  .bandeau { grid-template-columns: 1fr 1fr; }
+  .bandeau > div:last-child { grid-column: 1 / -1; }
+  .filtres .champ { flex: 1 1 40%; }
+  .filtres .large { flex-basis: 100%; }
+  .annonces > li { grid-template-columns: 58px minmax(0, 1fr); gap: 10px 14px; }
+  .photo { display: none; }
+  .photo:has(img) { display: grid; grid-column: 1; grid-row: 2; width: 58px; height: 58px; }
+  .corps { grid-column: 2; }
+  .prix { grid-column: 2; text-align: left; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
+  .prix .outils { margin: 0 0 0 auto; }
+}

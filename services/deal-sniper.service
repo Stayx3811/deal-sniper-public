@@ -1,0 +1,18 @@
+# Démarrage automatique sous Linux, sans droits d'administrateur.
+# Adaptez WorkingDirectory si le dossier n'est pas ~/deal-sniper-public, puis :
+#   mkdir -p ~/.config/systemd/user
+#   cp services/deal-sniper.service ~/.config/systemd/user/
+#   systemctl --user enable --now deal-sniper
+#   loginctl enable-linger "$USER"     # continue après la déconnexion
+[Unit]
+Description=deal-sniper, veille d'annonces
+After=network-online.target
+
+[Service]
+WorkingDirectory=%h/deal-sniper-public
+ExecStart=/usr/bin/env sh ./lancer.sh --auto --sans-navigateur
+Restart=on-failure
+RestartSec=30
+
+[Install]
+WantedBy=default.target

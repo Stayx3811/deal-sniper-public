@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="jeton" content="{{JETON}}">
+<title>deal-sniper</title>
+<link rel="icon" href="icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="app.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header class="barre">
+  <h1><i data-ic="tag"></i>deal-sniper</h1>
+  <span id="etat" role="status"></span>
+  <div class="actions">
+    <button class="bouton" id="passage" type="button"><i data-ic="refresh-cw"></i>Un passage</button>
+    <button class="bouton plein" id="marche" type="button"></button>
+  </div>
+</header>
+
+<p class="annonce" id="demo" hidden><i data-ic="flask-conical"></i><span>Démonstration : ces annonces sont inventées et rien n'est lu sur Internet. Pour surveiller les vrais sites, relancez sans <code>--demo</code>.</span></p>
+
+<dl class="bandeau">
+  <div><dt>Annonces notées, 24 h</dt><dd class="valeur" id="c-vues">–</dd></div>
+  <div><dt>Au-dessus du seuil</dt><dd class="valeur" id="c-bonnes">–</dd></div>
+  <div><dt>Gardées</dt><dd class="valeur" id="c-gardees">–</dd></div>
+  <div><dt>Modèles avec une cote</dt><dd class="valeur" id="c-cotes">–</dd></div>
+  <div><dt>Dernier passage</dt><dd class="valeur" id="c-dernier">–</dd></div>
+</dl>
+
+<main class="pages">
+  <section aria-labelledby="t-annonces">
+    <h2 id="t-annonces" class="lecteur">Annonces</h2>
+    <form class="filtres" id="filtres" role="search">
+      <label class="champ large">Chercher<input type="search" name="texte" placeholder="thinkpad, m1, 512 go" autocomplete="off"></label>
+      <label class="champ">Trier par
+        <select name="tri"><option value="score">Note</option><option value="recent">Plus récentes</option><option value="decote">Décote</option><option value="prix">Prix</option></select></label>
+      <label class="champ">Note minimale
+        <select name="min"><option value="0">Toutes</option><option value="40">40</option><option value="55">55</option><option value="70">70</option></select></label>
+      <label class="champ">Site
+        <select name="source"><option value="">Tous</option><option value="vinted">Vinted</option><option value="ebay">eBay</option><option value="leboncoin">Leboncoin</option></select></label>
+      <label class="coche"><input type="checkbox" name="gardees" value="1">Gardées</label>
+    </form>
+    <p class="discret" id="compte" role="status"></p>
+    <ol class="annonces" id="annonces"></ol>
+    <button class="bouton" id="plus" type="button" hidden>Voir plus d'annonces</button>
+  </section>
+
+  <aside>
+    <section class="bloc" aria-labelledby="t-recherches">
+      <header><h2 id="t-recherches">Recherches</h2><span class="discret" id="n-recherches"></span></header>
+      <ul class="recherches" id="recherches"></ul>
+      <form id="ajout" class="ajout">
+        <label class="champ large">Nouvelle recherche<input name="keyword" required minlength="2" maxlength="80" placeholder="macbook air m2" autocomplete="off"></label>
+        <label class="champ">Prix min.<input name="min_price" inputmode="decimal" placeholder="auto"></label>
+        <label class="champ">Prix max.<input name="budget_max" inputmode="decimal" placeholder="aucun"></label>
+        <fieldset><legend class="lecteur">Sites</legend>
+          <label class="coche"><input type="checkbox" name="sources" value="vinted" checked>Vinted</label>
+          <label class="coche"><input type="checkbox" name="sources" value="ebay" checked>eBay</label>
+        </fieldset>
+        <button class="bouton" type="submit"><i data-ic="plus"></i>Ajouter</button>
+      </form>
+    </section>
+
+    <section class="bloc" aria-labelledby="t-alertes">
+      <header><h2 id="t-alertes">Alertes</h2><button class="bouton" id="tester" type="button"><i data-ic="send"></i>Tester</button></header>
+      <ul class="canaux" id="canaux"></ul>
+      <form id="seuils" class="seuils">
+        <label class="coche large"><input type="checkbox" name="alerts_enabled">Envoyer les alertes</label>
+        <label class="champ">Discord, dès<input name="min_score" type="number" min="0" max="100"></label>
+        <label class="champ">Téléphone, dès<input name="min_score_push" type="number" min="0" max="100"></label>
+        <label class="champ">Mail, dès<input name="min_score_mail" type="number" min="0" max="100"></label>
+        <label class="champ">Note du vendeur, min.<input name="seller_min_rating" inputmode="decimal" placeholder="aucune"></label>
+        <button class="bouton large" type="submit"><i data-ic="save"></i>Enregistrer</button>
+      </form>
+    </section>
+
+    <section class="bloc" aria-labelledby="t-cotes">
+      <header><h2 id="t-cotes">Prix médians relevés</h2></header>
+      <div class="defile" id="cotes"></div>
+    </section>
+
+    <details class="bloc"><summary>Journal</summary><pre class="journal" id="journal" tabindex="0"></pre></details>
+  </aside>
+</main>
+</body>
+</html>
